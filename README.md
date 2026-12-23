@@ -1,9 +1,9 @@
-# narwhal-android
+# narwhal
 
-Offline-first Android microkernel shell for **narwhal** built with Kotlin, Jetpack Compose, Room SQLite, and a strict Server-Driven UI (SDUI) renderer.
+Offline-first Android microkernel shell for **narwhal** (`raditsoic/narwhal`) built with Kotlin, Jetpack Compose, Room SQLite, and a strict Server-Driven UI (SDUI) renderer.
 There is no AI chat or AI UI inside the app — external coding agents push plugins and SDUI layouts to the companion Rust Hub, and this app renders them cleanly with zero bloat.
 
-- **Rust Hub companion repository:** [`raditsoic/narwhal-backend`](https://github.com/raditsoic/narwhal-backend)
+- **Rust Hub companion repository:** [`raditsoic/narwhal-server`](https://github.com/raditsoic/narwhal-server)
 - **Visual design system & themes:** [DESIGN.md](DESIGN.md)
 - **System architecture & phased roadmap:** [docs/architecture-spec.md](docs/architecture-spec.md)
 - **Shared v1 JSON Schemas & fixtures:** [schema/](schema/)
@@ -13,7 +13,7 @@ There is no AI chat or AI UI inside the app — external coding agents push plug
 
 ## Visual System & Themes
 
-`narwhal-android` ships with three built-in, WCAG AA–verified themes (tap the theme pill in the top bar to cycle):
+`narwhal` ships with three built-in, WCAG AA–verified themes (tap the theme pill in the top bar to cycle):
 
 | Theme | Background | Surface | Ink | Accent | Tusk |
 | --- | --- | --- | --- | --- | --- |
