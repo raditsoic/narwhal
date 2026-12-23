@@ -1,0 +1,23 @@
+[
+  {
+    "id": "today",
+    "label": "today",
+    "icon": "today",
+    "order": 0,
+    "badge_count": 2
+  },
+  {
+    "id": "read",
+    "label": "read",
+    "icon": "read",
+    "order": 1,
+    "badge_count": 3
+  },
+  {
+    "id": "spend",
+    "label": "spend",
+    "icon": "spend",
+    "order": 2,
+    "badge_count": null
+  }
+]

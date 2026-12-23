@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "client_id": "android_pixel_primary",
+  "since_version": 0,
+  "ops": [
+    {
+      "op_id": "op_01",
+      "plugin_id": "minimal_habits",
+      "collection": "habits",
+      "item_id": "hab_stretch",
+      "op": "plugin_op",
+      "action": "toggle_habit",
+      "actor": "human",
+      "payload": { "checked": true },
+      "created_at": "2026-12-23T07:20:00Z"
+    }
+  ]
+}

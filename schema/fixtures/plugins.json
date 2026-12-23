@@ -1,0 +1,84 @@
+[
+  {
+    "schema_version": "1.0",
+    "id": "commute_checker",
+    "name": "Commute Checker",
+    "version": "0.1.0",
+    "runtime": "sdui_remote",
+    "author": { "type": "human", "id": "owner" },
+    "permissions": {
+      "storage_namespaces": ["commute_checker"],
+      "triggers": ["cron", "geofence"],
+      "network_domains": ["api.open-meteo.com"],
+      "mcp_expose": true,
+      "external_mcps": []
+    },
+    "capture_rules": [],
+    "triggers": [
+      { "id": "morning_commute", "kind": "cron", "expr": "0 7 * * 1-5", "action": "refresh_commute" }
+    ],
+    "widgets": [
+      { "id": "commute_card", "title": "commute", "tab_id": "today", "default_span": 2, "refresh_sec": 300 }
+    ],
+    "actions": [
+      { "id": "refresh_commute", "mutates": false, "requires_approval": false }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "id": "personal_ops",
+    "name": "Personal Ops",
+    "version": "0.1.0",
+    "runtime": "sdui_remote",
+    "author": { "type": "human", "id": "owner" },
+    "permissions": {
+      "storage_namespaces": ["personal_ops"],
+      "triggers": ["cron"],
+      "network_domains": [],
+      "mcp_expose": true,
+      "external_mcps": ["calendar"]
+    },
+    "capture_rules": [
+      {
+        "id": "plain_task",
+        "match": { "kind": "text", "regex": "^.+$" },
+        "priority": 10,
+        "mode": "suggest",
+        "action": "add_priority"
+      }
+    ],
+    "triggers": [],
+    "widgets": [
+      { "id": "actionable_brief", "title": "actionable brief", "tab_id": "today", "default_span": 2, "refresh_sec": 120 }
+    ],
+    "actions": [
+      { "id": "toggle_priority", "mutates": true, "requires_approval": false },
+      { "id": "add_priority", "mutates": true, "requires_approval": false }
+    ]
+  },
+  {
+    "schema_version": "1.0",
+    "id": "minimal_habits",
+    "name": "Minimal Habit Bar",
+    "version": "0.1.0",
+    "runtime": "sdui_remote",
+    "author": { "type": "human", "id": "owner" },
+    "permissions": {
+      "storage_namespaces": ["minimal_habits"],
+      "triggers": ["cron"],
+      "network_domains": [],
+      "mcp_expose": true,
+      "external_mcps": []
+    },
+    "capture_rules": [],
+    "triggers": [
+      { "id": "midnight_reset", "kind": "cron", "expr": "0 0 * * *", "action": "reset_daily" }
+    ],
+    "widgets": [
+      { "id": "habit_bar", "title": "floor habits (2m)", "tab_id": "today", "default_span": 2, "refresh_sec": 60 }
+    ],
+    "actions": [
+      { "id": "toggle_habit", "mutates": true, "requires_approval": false }
+    ]
+  }
+]

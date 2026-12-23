@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://narwhal.local/schema/v1/sync-batch.schema.json",
+  "title": "SyncBatch",
+  "type": "object",
+  "required": ["schema_version", "client_id", "ops"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "client_id": { "type": "string", "minLength": 1 },
+    "since_version": { "type": ["integer", "null"], "minimum": 0 },
+    "ops": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["op_id", "plugin_id", "collection", "item_id", "op", "actor", "payload", "created_at"],
+        "properties": {
+          "op_id": { "type": "string", "minLength": 1 },
+          "plugin_id": { "type": "string", "minLength": 1 },
+          "collection": { "type": "string", "minLength": 1 },
+          "item_id": { "type": "string", "minLength": 1 },
+          "op": { "type": "string", "enum": ["upsert", "delete", "plugin_op"] },
+          "action": { "type": ["string", "null"] },
+          "actor": { "type": "string", "minLength": 1 },
+          "payload": { "type": "object" },
+          "created_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+[
+  {
+    "schema_version": "1.0",
+    "id": "polar-night",
+    "name": "Polar Night",
+    "mode": "dark",
+    "layout": {
+      "mode": "stream",
+      "columns": 1,
+      "density": "comfortable",
+      "dock_slots": ["today", "read", "spend"]
+    },
+    "tokens": {
+      "bg": "#000000",
+      "surface": "#0D1117",
+      "divider": "#21262D",
+      "ctrl": "#5E6773",
+      "ink": "#F0F6FC",
+      "muted": "#8B949E",
+      "accent": "#5EEAD4",
+      "accent_text": "#5EEAD4",
+      "tusk": "#E2C799",
+      "tusk_text": "#E2C799",
+      "radius_card_dp": 4,
+      "radius_control_dp": 4,
+      "font_mono": "IBM Plex Mono",
+      "font_sans": "IBM Plex Sans"
+    },
+    "semantic": {
+      "success": "#34D399",
+      "warning": "#FBBF24",
+      "alert": "#F87171",
+      "on_light_tag_ink": "#0F1B2D"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "deep-sea",
+    "name": "Deep Sea",
+    "mode": "dark",
+    "layout": {
+      "mode": "stream",
+      "columns": 1,
+      "density": "comfortable",
+      "dock_slots": ["today", "read", "spend"]
+    },
+    "tokens": {
+      "bg": "#0B1220",
+      "surface": "#131E32",
+      "divider": "#1F304D",
+      "ctrl": "#5B7294",
+      "ink": "#E6EDF5",
+      "muted": "#8B9EB7",
+      "accent": "#38BDF8",
+      "accent_text": "#38BDF8",
+      "tusk": "#F5C77E",
+      "tusk_text": "#F5C77E",
+      "radius_card_dp": 4,
+      "radius_control_dp": 4,
+      "font_mono": "IBM Plex Mono",
+      "font_sans": "IBM Plex Sans"
+    },
+    "semantic": {
+      "success": "#34D399",
+      "warning": "#FBBF24",
+      "alert": "#F87171",
+      "on_light_tag_ink": "#0F1B2D"
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "id": "iceberg",
+    "name": "Iceberg",
+    "mode": "light",
+    "layout": {
+      "mode": "stream",
+      "columns": 1,
+      "density": "comfortable",
+      "dock_slots": ["today", "read", "spend"]
+    },
+    "tokens": {
+      "bg": "#F3F6FA",
+      "surface": "#FFFFFF",
+      "divider": "#DCE4EE",
+      "ctrl": "#5C6F89",
+      "ink": "#0F1B2D",
+      "muted": "#5C6F89",
+      "accent": "#0284C7",
+      "accent_text": "#0369A1",
+      "tusk": "#D97706",
+      "tusk_text": "#92400E",
+      "radius_card_dp": 4,
+      "radius_control_dp": 4,
+      "font_mono": "IBM Plex Mono",
+      "font_sans": "IBM Plex Sans"
+    },
+    "semantic": {
+      "success": "#34D399",
+      "warning": "#FBBF24",
+      "alert": "#F87171",
+      "on_light_tag_ink": "#0F1B2D"
+    }
+  }
+]

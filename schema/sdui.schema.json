@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://narwhal.local/schema/v1/sdui.schema.json",
+  "title": "SduiPayload",
+  "type": "object",
+  "required": ["schema_version", "plugin_id", "widget_id", "tab_id", "order", "generated_at", "root"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "plugin_id": { "type": "string", "minLength": 1 },
+    "widget_id": { "type": "string", "minLength": 1 },
+    "tab_id": { "type": "string", "minLength": 1 },
+    "order": { "type": "integer" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "root": { "$ref": "#/$defs/SduiNode" }
+  },
+  "$defs": {
+    "Tone": {
+      "type": "string",
+      "enum": ["default", "muted", "accent", "tusk", "success", "warning", "alert"]
+    },
+    "SduiBadge": {
+      "type": "object",
+      "required": ["label", "tone"],
+      "properties": {
+        "label": { "type": "string" },
+        "tone": { "$ref": "#/$defs/Tone" }
+      }
+    },
+    "SduiAction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "plugin_id", "op", "params"],
+          "properties": {
+            "kind": { "const": "plugin_op" },
+            "plugin_id": { "type": "string" },
+            "op": { "type": "string" },
+            "params": { "type": "object" },
+            "optimistic_hide": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "url"],
+          "properties": {
+            "kind": { "const": "open_url" },
+            "url": { "type": "string", "format": "uri" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "plugin_id", "widget_id"],
+          "properties": {
+            "kind": { "const": "open_detail" },
+            "plugin_id": { "type": "string" },
+            "widget_id": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "plugin_id"],
+          "properties": {
+            "kind": { "const": "prefill_capture" },
+            "plugin_id": { "type": "string" },
+            "prefix": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "SduiNode": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "card",
+            "section",
+            "column",
+            "row",
+            "text",
+            "metric",
+            "badge",
+            "list",
+            "checklist_item",
+            "button",
+            "input",
+            "ascii_block",
+            "html_embed"
+          ]
+        }
+      }
+    }
+  }
+}

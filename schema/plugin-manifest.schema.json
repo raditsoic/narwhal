@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://narwhal.local/schema/v1/plugin-manifest.schema.json",
+  "title": "PluginManifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "version",
+    "runtime",
+    "author",
+    "permissions",
+    "capture_rules",
+    "triggers",
+    "widgets",
+    "actions"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,48}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "runtime": { "type": "string", "enum": ["builtin", "sdui_remote"] },
+    "author": {
+      "type": "object",
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "type": "string", "enum": ["human", "agent"] },
+        "id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "required": ["storage_namespaces", "triggers", "network_domains", "mcp_expose", "external_mcps"],
+      "properties": {
+        "storage_namespaces": { "type": "array", "items": { "type": "string" } },
+        "triggers": { "type": "array", "items": { "type": "string" } },
+        "network_domains": { "type": "array", "items": { "type": "string" } },
+        "mcp_expose": { "type": "boolean" },
+        "external_mcps": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "capture_rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "match", "priority", "mode", "action"],
+        "properties": {
+          "id": { "type": "string" },
+          "match": {
+            "type": "object",
+            "required": ["kind"],
+            "properties": {
+              "kind": { "type": "string", "enum": ["url", "text", "voice"] },
+              "regex": { "type": "string" }
+            }
+          },
+          "priority": { "type": "integer" },
+          "mode": { "type": "string", "enum": ["claim", "suggest"] },
+          "action": { "type": "string" }
+        }
+      }
+    },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "expr", "action"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["cron", "geofence", "alarm"] },
+          "expr": { "type": "string" },
+          "action": { "type": "string" }
+        }
+      }
+    },
+    "widgets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "tab_id", "default_span", "refresh_sec"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "tab_id": { "type": "string" },
+          "default_span": { "type": "integer", "minimum": 1, "maximum": 2 },
+          "refresh_sec": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "mutates", "requires_approval"],
+        "properties": {
+          "id": { "type": "string" },
+          "mutates": { "type": "boolean" },
+          "requires_approval": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

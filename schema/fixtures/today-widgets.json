@@ -1,0 +1,191 @@
+[
+  {
+    "schema_version": "1.0",
+    "plugin_id": "commute_checker",
+    "widget_id": "commute_card",
+    "tab_id": "today",
+    "order": 0,
+    "generated_at": "2026-12-23T07:15:00Z",
+    "root": {
+      "type": "section",
+      "title": "01 // commute",
+      "badge": { "label": "leave now / bring rain gear", "tone": "warning" },
+      "children": [
+        {
+          "type": "row",
+          "spacing_dp": 16,
+          "children": [
+            {
+              "type": "ascii_block",
+              "lines": [
+                "   .--.   ",
+                " .-(  ).  ",
+                "(___.__)  ",
+                " ' ' ' '  "
+              ],
+              "tone": "accent"
+            },
+            {
+              "type": "column",
+              "spacing_dp": 4,
+              "children": [
+                { "type": "metric", "label": "eta // office", "value": "28m", "delta": "+6m rain", "tone": "tusk" },
+                { "type": "text", "value": "24°C light rain · 78% precip · Jl. Sudirman", "style": "mono_meta", "tone": "muted" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "plugin_id": "personal_ops",
+    "widget_id": "actionable_brief",
+    "tab_id": "today",
+    "order": 1,
+    "generated_at": "2026-12-23T07:15:00Z",
+    "root": {
+      "type": "section",
+      "title": "02 // actionable brief",
+      "badge": { "label": "2 due", "tone": "accent" },
+      "children": [
+        {
+          "type": "row",
+          "spacing_dp": 8,
+          "children": [
+            { "type": "badge", "label": "09:30 design sync", "tone": "tusk" },
+            { "type": "badge", "label": "14:00 rust hub review", "tone": "default" },
+            { "type": "badge", "label": "invoice due 17:00", "tone": "alert" }
+          ]
+        },
+        {
+          "type": "list",
+          "density": "compact",
+          "items": [
+            {
+              "type": "checklist_item",
+              "id": "pri_1",
+              "label": "Ship narwhal Phase 1 Rust hub + Android shell",
+              "meta": "P1 · today",
+              "checked": false,
+              "action": {
+                "kind": "plugin_op",
+                "plugin_id": "personal_ops",
+                "op": "toggle_priority",
+                "params": { "item_id": "pri_1", "checked": true },
+                "optimistic_hide": false
+              }
+            },
+            {
+              "type": "checklist_item",
+              "id": "pri_2",
+              "label": "Verify Polar Night & Iceberg contrast on OLED",
+              "meta": "P2 · 15m",
+              "checked": false,
+              "action": {
+                "kind": "plugin_op",
+                "plugin_id": "personal_ops",
+                "op": "toggle_priority",
+                "params": { "item_id": "pri_2", "checked": true },
+                "optimistic_hide": false
+              }
+            },
+            {
+              "type": "checklist_item",
+              "id": "pri_3",
+              "label": "Pay fiber internet invoice before 17:00",
+              "meta": "due today",
+              "checked": true,
+              "action": {
+                "kind": "plugin_op",
+                "plugin_id": "personal_ops",
+                "op": "toggle_priority",
+                "params": { "item_id": "pri_3", "checked": false },
+                "optimistic_hide": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "schema_version": "1.0",
+    "plugin_id": "minimal_habits",
+    "widget_id": "habit_bar",
+    "tab_id": "today",
+    "order": 2,
+    "generated_at": "2026-12-23T07:15:00Z",
+    "root": {
+      "type": "section",
+      "title": "03 // floor habits (2m)",
+      "badge": { "label": "1/4 done", "tone": "success" },
+      "children": [
+        {
+          "type": "row",
+          "spacing_dp": 8,
+          "wrap": true,
+          "children": [
+            {
+              "type": "checklist_item",
+              "id": "hab_water",
+              "label": "water",
+              "checked": true,
+              "variant": "chip",
+              "action": {
+                "kind": "plugin_op",
+                "plugin_id": "minimal_habits",
+                "op": "toggle_habit",
+                "params": { "item_id": "hab_water", "checked": false },
+                "optimistic_hide": false
+              }
+            },
+            {
+              "type": "checklist_item",
+              "id": "hab_stretch",
+              "label": "stretch",
+              "checked": false,
+              "variant": "chip",
+              "action": {
+                "kind": "plugin_op",
+                "plugin_id": "minimal_habits",
+                "op": "toggle_habit",
+                "params": { "item_id": "hab_stretch", "checked": true },
+                "optimistic_hide": false
+              }
+            },
+            {
+              "type": "checklist_item",
+              "id": "hab_read",
+              "label": "read 2p",
+              "checked": false,
+              "variant": "chip",
+              "action": {
+                "kind": "plugin_op",
+                "plugin_id": "minimal_habits",
+                "op": "toggle_habit",
+                "params": { "item_id": "hab_read", "checked": true },
+                "optimistic_hide": false
+              }
+            },
+            {
+              "type": "checklist_item",
+              "id": "hab_walk",
+              "label": "walk",
+              "checked": false,
+              "variant": "chip",
+              "action": {
+                "kind": "plugin_op",
+                "plugin_id": "minimal_habits",
+                "op": "toggle_habit",
+                "params": { "item_id": "hab_walk", "checked": true },
+                "optimistic_hide": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
